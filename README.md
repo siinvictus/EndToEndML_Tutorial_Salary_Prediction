@@ -63,9 +63,14 @@ This project demonstrates a **full Data Science / Machine Learning pipeline** â€
 ---
 
 ### How to Study/ Go by this project:
-I. Understand the core concepts of data analysis using the **Marimo Notebook**, first explorations are done here. Specificially, go to the folder  `notebooks` and you will see there `experientation_notebook`. In your command line, just by going to the folder write  `marimo edit experientation_notebook` and follow the path on your local pc. The data are in the data folder.
-II. **The full Python-folder structure**: best-performing models are transformed into propper project-structure in the **src** folder, reached through running **main.py**.
-## Usage
+
+#### Part I. 
+
+Understand the core concepts of data analysis using the **Marimo Notebook**, first explorations are done here. Specificially, go to the folder  `notebooks` and you will see there `experientation_notebook`. In your command line, just by going to the folder write  `marimo edit experientation_notebook` and follow the path on your local pc. The data are in the data folder. <br>
+
+#### Part II. 
+
+**The full ML Python-folder structure**: best-performing models are transformed into propper project-structure in the **src** folder, reached through running **main.py**.
 
 Run the pipeline from the project root:
 
@@ -73,7 +78,7 @@ Run the pipeline from the project root:
 python main.py --data path/to/data.csv
 ```
 
-### Arguments
+##### Arguments
 
 | Flag | Required | Default | Description |
 |---|---|---|---|
@@ -91,7 +96,7 @@ python main.py --data path/to/data.csv
 *Note: If you want to predict the salary for someone, you must add <b> both </b> the years of experience and exam score. 
        If you want to explain someone's predicted salary you must have had the above two first.
 
-### Examples
+##### Examples
 
 Train a linear regression model with default settings:
 ```bash
@@ -112,7 +117,9 @@ Save the model to a custom path:
 ```bash
 python main.py --data data/salaries.csv --model-output models/my_model.pkl
 ```
-III. the full project bla bla.... [DO THIS]
+#### Part III. 
+
+the full project bla bla.... [DO THIS]
 
 ---
 
