@@ -1,6 +1,6 @@
 # The Basics of Regression in Python
 
-The following notebook is part of a training delivered through the **PyLadies Prishtina** community, covering the fundamentals of regression tasks through Simple Linear Regression, Multiple Linear Regression, Ridge, Lasso as well as Elastic Net. The dataset is simple and therefore the models are simple but the core idea is to show the full pipeline with the proper coding steps and stages, including but not limited to: the exploration in notebooks, the proper folder structure, keeping track of experiements, testing and deployment.
+The following notebook is part of a training delivered through the **PyLadies Prishtina** community, covering the fundamentals of regression tasks through Simple Linear Regression, Multiple Linear Regression, Ridge, Lasso as well as Elastic Net. The dataset is simple and therefore the models are simple but the core idea is to show the full pipeline with the proper coding steps and stages, including but not limited to: the exploration in notebooks, the proper folder structure, keeping track of experiements, testing and deployment through an API.
 
 **Expected level of participants:** Beginners with some core high-school level mathematics and basic Python skills.
 
@@ -21,7 +21,7 @@ For the purposes of this work, we use the following toy dataset:
 | `years_exp` | Years of work experience |
 | `salary` | Monthly salary in € *(target variable)* |
 
-Our goal is to **predict salary** based on the two input variables. We experiment with different combinations of features and models to find the best approach.
+Our goal is to **predict the salary** based on the two input variables. We experiment with different combinations of features and models to find the best approach. The dataset is generated on purpose to be fitting for linear models but, of course, always remember the world in not (necessarily) linear.
 
 ## Performance Metrics
 
@@ -42,15 +42,11 @@ This project demonstrates a **full Data Science / Machine Learning pipeline** �
 5. **Evaluation** — models are compared using $R^2$ and RMSE (Root Mean Squared Error)
 6. **Interpretation** - model predictions are interpreted using the SHAP method.
 7. **Saving the model** — serialising the final trained model as a `.pkl` file
-
-   
-[Upcoming part]
-
-
-9. **Deployment** — serving the model via an FASTAPI
-10. **Web application** — a simple website where users can input values and get a salary prediction
-11. **User testing** — testing the model with test classes
-12. **Simple Database** -- a simple experiment to extract from a database the CSV file needed for the model training as well as saving the user data in the DB using Postgres, SQLAlchemy, Alembic (for the migration), PyDantic
+8. **Code organization** - organizing the code in proper classes and folders.
+9. **Testing** - runing some tests to make sure the main ML files are working as expected. (Note: the whole project would require more tests but this is just a small sample)
+10. **Deployment** — serving the model via an FASTAPI
+11. **Web application** — a simple website where users can input values and get a salary prediction
+13. **Simple Database** -- a simple experiment to extract from a database the CSV file needed for the model training as well as saving the user data in the DB using Postgres, SQLAlchemy, Alembic (for the migration). 
 
 ---
 
@@ -67,11 +63,8 @@ This project demonstrates a **full Data Science / Machine Learning pipeline** �
 ---
 
 ### How to Study/ Go by this project:
-1. Understand the core concepts of data analysis using the **Marimo Notebook**, first explorations are done here. Specificially, go to the folder  `notebooks` and you will see there `experientation_notebook`. In your command line, just by going to the folder write  `marimo edit experientation_notebook` and follow the path on your local pc.
-2. Before starting with production code, get comfortable with a small test of learning orm in python and ml flow using the marimo edit `learning_materials` folder.
-3. the main starts with the sqlalchemy part that creates a db and extracts the data we need [This is upcoming]
-4. Then that data is stored in the data folder [You can already find the data there]
-5. **The full Python-folder structure**: best-performing models are transformed into propper project-structure in the **src** folder, reached through running **main.py**.
+I. Understand the core concepts of data analysis using the **Marimo Notebook**, first explorations are done here. Specificially, go to the folder  `notebooks` and you will see there `experientation_notebook`. In your command line, just by going to the folder write  `marimo edit experientation_notebook` and follow the path on your local pc. The data are in the data folder.
+II. **The full Python-folder structure**: best-performing models are transformed into propper project-structure in the **src** folder, reached through running **main.py**.
 ## Usage
 
 Run the pipeline from the project root:
@@ -119,6 +112,7 @@ Save the model to a custom path:
 ```bash
 python main.py --data data/salaries.csv --model-output models/my_model.pkl
 ```
+III. the full project bla bla.... [DO THIS]
 
 ---
 
