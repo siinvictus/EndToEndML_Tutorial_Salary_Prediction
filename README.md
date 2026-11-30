@@ -64,63 +64,6 @@ This project demonstrates a **full Data Science / Machine Learning pipeline** �
 
 ### How to Study/ Go by this project:
 
-#### Part I. 
-
-Understand the core concepts of data analysis using the **Marimo Notebook**, first explorations are done here. Specificially, go to the folder  `notebooks` and you will see there `experientation_notebook`. In your command line, just by going to the folder write  `marimo edit experientation_notebook` and follow the path on your local pc. The data are in the data folder. <br>
-
-#### Part II. 
-
-**The full ML Python-folder structure**: best-performing models are transformed into propper project-structure in the **src** folder, reached through running **main.py**.
-
-Run the pipeline from the project root:
-
-```bash
-python main.py --data path/to/data.csv
-```
-
-##### Arguments
-
-| Flag | Required | Default | Description |
-|---|---|---|---|
-| `--data` | ✅ | — | Path to a CSV or Excel dataset |
-| `--model` | ❌ | `linear` | Model to train: `linear` or `lasso` |
-| `--alpha` | ❌ | `1.0` | Lasso alpha value (only used with `--model lasso`) |
-| `--scaling` | ❌ | `standard` | Feature scaling: `standard`, `minmax`, or `none` |
-| `--test-size` | ❌ | `0.2` | Proportion of data used for testing |
-| `--random-state` | ❌ | `42` | Random seed for reproducible train/test splits |
-| `--model-output` | ❌ | `models/<model>_regression.pkl` | Custom path to save the trained model |
-| `--exam-score` | ❌ | off | If you want to predict a specific person's salary, you can add their exam score |
-| `--years-exp` | ❌ | off | If you want to predict a specific person's salary, you can add their years of experience |
-| `--explain` | ❌ | off | Print SHAP feature importance for the above person |
-
-*Note: If you want to predict the salary for someone, you must add <b> both </b> the years of experience and exam score. 
-       If you want to explain someone's predicted salary you must have had the above two first.
-
-##### Examples
-
-Train a linear regression model with default settings:
-```bash
-python main.py --data data/salaries.csv
-```
-
-Train a lasso model with a custom alpha and minmax scaling:
-```bash
-python main.py --data data/salaries.csv --model lasso --alpha 0.5 --scaling minmax
-```
-
-Train, predict and print SHAP explanations for a person whose years of experience are 3 and exam socre is 80:
-```bash
-python main.py --data data/salaries.csv --years-exp 3.0 --exam-score 80 --explain
-```
-
-Save the model to a custom path:
-```bash
-python main.py --data data/salaries.csv --model-output models/my_model.pkl
-```
-#### Part III. 
-
-the full project bla bla.... [DO THIS]
-
 ---
 
 ## Folder Structure
@@ -180,6 +123,64 @@ the full project bla bla.... [DO THIS]
 │
 └── main.py                          # simple CLI entrypoint
 ```
+---
+
+#### Part I. 
+
+Understand the core concepts of data analysis using the **Marimo Notebook**, first explorations are done here. Specificially, go to the folder  `notebooks` and you will see there `experientation_notebook`. In your command line, just by going to the folder write  `marimo edit experientation_notebook` and follow the path on your local pc. The data are in the data folder. <br>
+
+#### Part II. 
+
+**The full ML Python-folder structure**: best-performing models are transformed into propper project-structure in the **src** folder, reached through running **main.py**.
+
+Run the pipeline from the project root:
+
+```bash
+python main.py --data path/to/data.csv
+```
+
+##### Arguments
+
+| Flag | Required | Default | Description |
+|---|---|---|---|
+| `--data` | ✅ | — | Path to a CSV or Excel dataset |
+| `--model` | ❌ | `linear` | Model to train: `linear` or `lasso` |
+| `--alpha` | ❌ | `1.0` | Lasso alpha value (only used with `--model lasso`) |
+| `--scaling` | ❌ | `standard` | Feature scaling: `standard`, `minmax`, or `none` |
+| `--test-size` | ❌ | `0.2` | Proportion of data used for testing |
+| `--random-state` | ❌ | `42` | Random seed for reproducible train/test splits |
+| `--model-output` | ❌ | `models/<model>_regression.pkl` | Custom path to save the trained model |
+| `--exam-score` | ❌ | off | If you want to predict a specific person's salary, you can add their exam score |
+| `--years-exp` | ❌ | off | If you want to predict a specific person's salary, you can add their years of experience |
+| `--explain` | ❌ | off | Print SHAP feature importance for the above person |
+
+*Note: If you want to predict the salary for someone, you must add <b> both </b> the years of experience and exam score. 
+       If you want to explain someone's predicted salary you must have had the above two first.
+
+##### Examples
+
+Train a linear regression model with default settings:
+```bash
+python main.py --data data/salaries.csv
+```
+
+Train a lasso model with a custom alpha and minmax scaling:
+```bash
+python main.py --data data/salaries.csv --model lasso --alpha 0.5 --scaling minmax
+```
+
+Train, predict and print SHAP explanations for a person whose years of experience are 3 and exam socre is 80:
+```bash
+python main.py --data data/salaries.csv --years-exp 3.0 --exam-score 80 --explain
+```
+
+Save the model to a custom path:
+```bash
+python main.py --data data/salaries.csv --model-output models/my_model.pkl
+```
+#### Part III. 
+
+the full project bla bla.... [DO THIS]
 
 ---
 
