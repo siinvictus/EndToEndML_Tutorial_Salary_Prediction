@@ -127,7 +127,7 @@ This project demonstrates a **full Data Science / Machine Learning pipeline** â€
 
 #### Part I. 
 
-Understand the core concepts of data analysis using the **Marimo Notebook**, first explorations are done here. Specificially, go to the folder  `notebooks` and you will see there `experientation_notebook`. In your command line, just by going to the folder write  `marimo edit experientation_notebook` and follow the path on your local pc. The data are in the data folder. <br>
+Understand the core concepts of data analysis using the **Marimo Notebook**, first explorations are done here. Specificially, go to the folder  `notebooks` and you will see there `experientation_notebook.py`. In your command line, just by going to the folder write  `marimo edit experientation_notebook` and follow the path on your local pc. The data are in the `data folder`. For this first phase, you can keep the data and the marimo notebook on the same folder and understand the ML part. Be careful on the path on reading the data, you can just make a simpler version writing only `pd.read_excel('the name of the excel dataset') because you can just keep the data in the same folder for this initial phase. <br>
 
 #### Part II. 
 
