@@ -52,13 +52,14 @@ This project demonstrates a **full Data Science / Machine Learning pipeline** �
 
 ### Base Installations:
 
-1. Install **Visual Studio Code**. <br>
-2. Install the **VS Code Python extension**. <br>
-3. Install **Git** so you can clone/download the project on the new PC. <br>
-4. Install **Python 3.12** and make sure it is added to PATH. Check it with `python --version`. <br>
-5. Install **uv** for project environment and dependency management. On Windows, you can install it with `winget install --id=astral-sh.uv -e`. <br>
-6. Install **PostgreSQL** if you want to run the database/ORM parts of the project. You can also install **pgAdmin** or the **PostgreSQL VS Code extension** to inspect the database visually. <br>
-7. Open the project in VS Code, then use the terminal to run `uv sync` so uv creates the virtual environment and installs the project dependencies from `pyproject.toml` and `uv.lock`. <br>
+1. Install **Visual Studio Code**.
+2. Install the **VS Code Python extension**.
+3. Install **Git** so you can clone the project on your PC.
+4. Install **Python 3.12** and make sure it is added to PATH. Check it with `python --version`.
+5. Install **uv** for project environment and dependency management. On Windows, you can install it with `winget install --id=astral-sh.uv -e`.
+6. **Marimo** is used for interactive Python notebooks in Part I of the project, where we explore the dataset, create visualizations, and experiment with regression models. It is already included in the project's dependencies and will be installed automatically when you run `uv sync`.
+7. Install **PostgreSQL** if you want to run the database/ORM parts of the project. You can also install **pgAdmin** or the **PostgreSQL VS Code extension** to inspect the database visually.
+8. Open the project in VS Code, then use the terminal to run `uv sync`. This creates the virtual environment and installs the project dependencies from `pyproject.toml` and `uv.lock`.
 
 ---
 
@@ -66,64 +67,13 @@ This project demonstrates a **full Data Science / Machine Learning pipeline** �
 
 ---
 
-## Folder Structure
-```text
-├── notebooks/ 
-│   └── salary_regression.py        # EXPLORATION ONLY
-│       (marimo: EDA, trying models, plots,
-│        SHAP exploration, scratch work)
-│       → nothing here is "production", 
-│         it's where YOU learn and decide 
-│         what the final pipeline should do
-│
-|── learning_materials/
-│   └── learn_mlflow.py             # learn mlflow
-│   └── test_models                 # make db schema and connection to db
-│   └── test_app                    # query db
-|   └── other_python_stuff          # learn about general concepts like data classes, error handling etc.  
-├── data/
-│   └── salary_data.xlsx             # raw source data
-│
-├── src/
-│   ├── data_loader.py               # loads raw data
-│   ├── preprocessor.py              # cleans, scales, splits
-│   ├── trainer.py                   # trains models, 
-│   │                                  logs to mlflow
-│   ├── predictor.py                 # loads trained model,
-│   │                                  predicts, explains (SHAP)
-│   └── database/                    # NEW — where DB fits  [Upcoming]
-│       ├── connection.py            # engine, SessionLocal
-│       ├── models.py                # Department, Employee,
-│       │                              EmployeeRecord tables
-│       └── crud.py                  # reusable DB operations
-│
-├── migrations/                      # Alembic schema versions [Upcoming]
-│
-├── models/
-│   └── best_model.pkl               # saved trained model
-│
-├── scripts/                         # [Upcoming]
-│   ├── seed_database.py             # one-time: populate DB
-│   │                                  with dummy data
-│   └── train_and_log.py             # one-time/repeatable:
-│                                       run training, log to mlflow
-│
-├── api/                             # [Upcoming]
-│   └── main.py                      # FastAPI app — the 
-│                                       "front door" tying 
-│                                       everything together
-│
-├── tests/
-│   └── test_data_loader.py         # pytest
-│   └── test_predictor.py            # pytest
-│   └── test_preprocessor.py         # pytest
-│   └── test_trainer.py              # pytest
-|
-|
-│
-└── main.py                          # simple CLI entrypoint
-```
----
+## Architecture
+
+<img width="1246" height="802" alt="ArchitectureDiagram (2)" src="https://github.com/user-attachments/assets/145adf1b-48d2-4100-9358-f5e146ab5a7a" />
+
+
+*The detailed architecture can be found* [here](https://miro.com/app/board/uXjVEUuHN1k=/?share_link_id=282645623140):
+
 
 #### Part I. 
 
