@@ -130,7 +130,7 @@ python main.py --data data/salaries.csv --model-output models/my_model.pkl
 ```
 #### Part III. 
 
-the full project bla bla.... [DO THIS]
+**The full-stack application** connects the website, API, database, and trained model. FastAPI serves the pages in `backend/app/templates`; when a user submits exam score and years of experience, the page sends them as JSON to `POST /predictions`. The prediction route passes the inputs to `prediction_service`, which calls `salary_prediction` to prepare the features and run the saved model from `models/linear_regression.pkl` using the shared ML code in `src`. The predicted salary and input values are saved in the database, and the API returns the result for the page to display. Users can also request a SHAP explanation for a saved prediction through `POST /predictions/{id}/explain`.
 
 ---
 
