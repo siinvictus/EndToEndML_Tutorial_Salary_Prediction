@@ -67,7 +67,7 @@ This project demonstrates a **full Data Science / Machine Learning pipeline** â€
 
 ---
 
-## Architecture
+## Folder structure
 
 <img width="1246" height="802" alt="ArchitectureDiagram (2)" src="https://github.com/user-attachments/assets/145adf1b-48d2-4100-9358-f5e146ab5a7a" />
 
