@@ -19,7 +19,7 @@ For the purposes of this work, we use the following toy dataset:
 |---|---|
 | `exam_score` | Score on a professional test (0–100) |
 | `years_exp` | Years of work experience |
-| `salary` | Monthly salary in € *(target variable)* |
+| `salary` | Annual salary in € *(target variable)* |
 
 Our goal is to **predict the salary** based on the two input variables. We experiment with different combinations of features and models to find the best approach. The dataset is generated on purpose to be fitting for linear models but, of course, always remember the world in not (necessarily) linear.
 
@@ -28,7 +28,7 @@ Our goal is to **predict the salary** based on the two input variables. We exper
 | Metric | What it measures |
 |---|---|
 | $R^2$ | Proportion of variance in salary explained by the model (0 = useless, 1 = perfect) |
-| RMSE | Average prediction error in euros — lower is better |
+| RMSE | Typical prediction error in euros; larger errors are penalized more — lower is better |
 
 ---
 
@@ -46,7 +46,7 @@ This project demonstrates a **full Data Science / Machine Learning pipeline** �
 9. **Testing** - runing some tests to make sure the main ML files are working as expected. (Note: the whole project would require more tests but this is just a small sample)
 10. **Deployment** — serving the model via an FASTAPI
 11. **Web application** — a simple website where users can input values and get a salary prediction
-13. **Simple Database** -- a simple experiment to extract from a database the CSV file needed for the model training as well as saving the user data in the DB using Postgres, SQLAlchemy, Alembic (for the migration). 
+12. **Simple Database** — importing the salary dataset into PostgreSQL as employee records and storing predictions with SQLAlchemy and Alembic.
 
 ---
 
@@ -77,7 +77,7 @@ This project demonstrates a **full Data Science / Machine Learning pipeline** �
 
 #### Part I. 
 
-Understand the core concepts of data analysis using the **Marimo Notebook**, first explorations are done here. Specificially, go to the folder  `notebooks` and you will see there `experientation_notebook.py`. In your command line, just by going to the folder write  `marimo edit experientation_notebook` and follow the path on your local pc. The data are in the `data folder`. For this first phase, you can keep the data and the marimo notebook on the same folder and understand the ML part. Be careful on the path on reading the data, you can just make a simpler version writing only `pd.read_excel('the name of the excel dataset') because you can just keep the data in the same folder for this initial phase. <br>
+Understand the core concepts of data analysis using the **Marimo Notebook**; the first explorations are done here. Specifically, go to the `notebooks` folder, where you will find `experimentation_notebook.py`. In your command line, go to that folder and run `marimo edit experimentation_notebook.py`, then follow the path on your local PC. The data are in the `data` folder. For this first phase, you can keep the data and the Marimo notebook in the same folder and focus on understanding the ML part. Be careful with the path when reading the data; you can simplify it to `pd.read_excel('the name of the Excel dataset')` if you keep the data in the same folder for this initial phase. <br>
 
 #### Part II. 
 
@@ -111,22 +111,22 @@ python main.py --data path/to/data.csv
 
 Train a linear regression model with default settings:
 ```bash
-python main.py --data data/salaries.csv
+python main.py --data data/salary_data.xlsx
 ```
 
 Train a lasso model with a custom alpha and minmax scaling:
 ```bash
-python main.py --data data/salaries.csv --model lasso --alpha 0.5 --scaling minmax
+python main.py --data data/salary_data.xlsx --model lasso --alpha 0.5 --scaling minmax
 ```
 
 Train, predict and print SHAP explanations for a person whose years of experience are 3 and exam socre is 80:
 ```bash
-python main.py --data data/salaries.csv --years-exp 3.0 --exam-score 80 --explain
+python main.py --data data/salary_data.xlsx --years-exp 3.0 --exam-score 80 --explain
 ```
 
 Save the model to a custom path:
 ```bash
-python main.py --data data/salaries.csv --model-output models/my_model.pkl
+python main.py --data data/salary_data.xlsx --model-output models/my_model.pkl
 ```
 #### Part III. 
 
