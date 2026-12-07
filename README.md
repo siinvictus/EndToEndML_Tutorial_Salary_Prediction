@@ -86,7 +86,7 @@ Understand the core concepts of data analysis using the **Marimo Notebook**; the
 Run the pipeline from the project root:
 
 ```bash
-python main.py --data path/to/data.csv
+uv run python main.py --data "data/salary_data.xlsx"
 ```
 
 ##### Arguments
