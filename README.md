@@ -111,22 +111,22 @@ uv run python main.py --data "data/salary_data.xlsx"
 
 Train a linear regression model with default settings:
 ```bash
-python main.py --data data/salary_data.xlsx
+uv run python main.py --data "data/salary_data.xlsx"
 ```
 
 Train a lasso model with a custom alpha and minmax scaling:
 ```bash
-python main.py --data data/salary_data.xlsx --model lasso --alpha 0.5 --scaling minmax
+uv run python main.py --data "data/salary_data.xlsx" --model lasso --alpha 0.5 --scaling minmax
 ```
 
 Train, predict and print SHAP explanations for a person whose years of experience are 3 and exam socre is 80:
 ```bash
-python main.py --data data/salary_data.xlsx --years-exp 3.0 --exam-score 80 --explain
+uv run python main.py --data "data/salary_data.xlsx" --years-exp 3.0 --exam-score 80 --explain
 ```
 
 Save the model to a custom path:
 ```bash
-python main.py --data data/salary_data.xlsx --model-output models/my_model.pkl
+uv run python main.py --data "data/salary_data.xlsx" --model-output models/my_model.pkl
 ```
 #### Part III. 
 
