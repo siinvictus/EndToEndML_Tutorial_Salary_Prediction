@@ -10,3 +10,6 @@ wheels/
 .venv
 notebooks/__marimo__/session/
 .env
+
+# Generated training-data exports
+backend/exports/

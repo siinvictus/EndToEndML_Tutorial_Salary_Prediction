@@ -42,8 +42,8 @@ class EmployeeRecord(Base):
         nullable=False
     )
 
-    exam_score = Column(Integer, nullable=False)
-    years_exp = Column(Integer, nullable=False)
+    exam_score = Column(Float, nullable=False)
+    years_exp = Column(Float, nullable=False)
     salary = Column(Float, nullable=False)
 
 

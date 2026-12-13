@@ -130,13 +130,55 @@ Save the model to a custom path:
 ```bash
 uv run python main.py --data "data/salary_data.xlsx" --model-output models/my_model.pkl
 ```
-#### Part III. 
 
-**The full-stack application** connects the webpage, FastAPI, the database, and the trained salary model. FastAPI serves the prediction page from `backend/app/templates`. When you submit an exam score and years of experience, the page sends those values as JSON to `POST /predictions`.
+#### Part III. Full-stack web application and data export
 
-**Inference** is using an already trained model to make a prediction from new inputs. The API hands your submitted values to `salary_prediction.py`, which uses `src/inference.py` to load the saved model and prepare the inputs in the same feature order and scale used during training. The service then calls `Predictor` to estimate the salary. The API stores the inputs and prediction in the database and returns the result for the webpage to display.
+The full-stack application connects the website, FastAPI, and the database. Its code is grouped by responsibility:
 
-You can also request a **SHAP explanation** through `POST /predictions/{prediction_id}/explain` to see how each input contributed to the saved prediction.
+```text
+backend/app/
+├── main.py
+├── routers/
+│   ├── home.py
+│   ├── departments.py
+│   ├── employees.py
+│   ├── records.py
+│   └── predictions.py
+├── templates/
+├── static/
+├── schemas/
+├── services/
+├── repositories/
+└── database/
+```
+
+`main.py` creates the FastAPI application, mounts static files, and registers the routers. `home.py` serves the homepage. The other router modules group routes by resource: for example, `records.py` serves the HTML Records page and handles the JSON request that creates a record. The Jinja templates are in `templates/`, while CSS, images, and other browser assets are in `static/`.
+
+The layers work together as follows: routers handle HTTP requests and return HTML pages or JSON; schemas define the data accepted and returned by JSON endpoints; services coordinate application operations; repositories read and write database records; and `database/` contains the SQLAlchemy models and connection setup. Both page routes and JSON routes can use the same services.
+
+When a user submits an exam score and years of experience on the prediction page, the browser sends them as JSON to `POST /predictions`. This is **inference**: using an already trained model to make a prediction from new inputs. The predictions router calls `prediction_service`, which passes the inputs to `salary_prediction.py`. That service uses `src/inference.py` to load the saved model and prepare the inputs in the feature order and scale expected by the model, then calls `Predictor` to estimate the salary. The prediction service stores the inputs and predicted salary in the `predictions` table and returns the result for the webpage to display.
+
+You can also request a **SHAP explanation** through `POST /predictions/{prediction_id}/explain` to see how each input contributed to a saved prediction.
+
+When HR submits an observed record on the Records page, the browser sends `employee_id`, `exam_score`, `years_exp`, and `salary` as JSON to `POST /records`. The record service checks that the employee exists, then calls the record repository to store the data in `employee_records`. These rows contain observed salary values. The `predictions` table is separate and contains model estimates; it is not the source for exporting observed data.
+
+##### Exporting records to CSV or Excel
+
+The export is a command-line operation, not a web route. After the database is configured and contains records, run the exporter from `backend/`:
+
+```bash
+cd backend
+uv run --project .. python -m scripts.export_training_data
+cd ..
+```
+
+The exporter calls the training-data service, which asks the record repository for `exam_score`, `years_exp`, and `salary` from `employee_records`, ordered by record ID. It omits employee IDs and personal details. By default, it writes `backend/exports/training_data.csv`. To create an Excel file instead, run this from `backend/`:
+
+```bash
+uv run --project .. python -m scripts.export_training_data --output exports/training_data.xlsx
+```
+
+For classroom demos, `data/salary_data.xlsx` contains fictional data, and `backend/scripts/dummy_data.py` can load it into the database once if sample records are needed. Generated exports are ignored by Git. Never commit exports containing real HR data to GitHub.
 
 ---
 
