@@ -83,6 +83,8 @@ Understand the core concepts of data analysis using the **Marimo Notebook**; the
 
 **The full ML Python-folder structure**: best-performing models are transformed into propper project-structure in the **src** folder, reached through running **main.py**.
 
+*Note: The current implementation includes only a subset of the necessary tests. Further testing is required to ensure the reliability and correctness of the entire application.*
+
 Run the pipeline from the project root:
 
 ```bash
