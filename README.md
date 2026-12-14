@@ -69,7 +69,7 @@ This project demonstrates a **full Data Science / Machine Learning pipeline** â€
 
 ## Folder structure
 
-<img width="1246" height="802" alt="ArchitectureDiagram (2)" src="https://github.com/user-attachments/assets/145adf1b-48d2-4100-9358-f5e146ab5a7a" />
+<img width="1354" height="819" alt="Screenshot 2026-12-13 at 22 01 00" src="https://github.com/user-attachments/assets/d17116b6-73ed-45c7-bb84-4d3f98696e58" />
 
 
 *The detailed architecture can be found* [here](https://miro.com/app/board/uXjVEUuHN1k=/?share_link_id=282645623140):
