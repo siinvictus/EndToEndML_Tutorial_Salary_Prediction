@@ -1,159 +1,474 @@
-/*This is the styling for index1.html and result_page.html*/
+/* =========================================================
+   GENERAL PAGE STYLE
+   ========================================================= */
 
-/* Header */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-image: url("/static/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: #1f2937;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
 .header {
-    background-color: #fdfdfd;
-    padding: 0 20px;
+    background-color: rgba(253, 253, 253, 0.95);
+    min-height: 90px;
+    padding: 10px 35px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+
+    position: relative;
+    z-index: 10;
 }
 
 .logo {
-    width: 80px;
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
 }
 
-.navbar{
-    display: flex; 
-    gap: 24px; 
-    align-items: center; 
-    font-size: medium;     
-}
 
-.navbar_element{
-    display: flex; 
-    gap: 24px; 
-    align-items: center; 
-    font-size: larger;
-    color: #4468a1;   
-    font-weight: 700;  
-}
+/* =========================================================
+   NAVIGATION BAR
+   ========================================================= */
 
-#title {
-    font-size: 30px;
-    color: #4468a1;
-}
-
-/* Main content */
-.main {
+.navbar {
     display: flex;
-    justify-content: center;
-    flex-direction: column;
+    gap: 30px;
     align-items: center;
-    padding: 50px;
-    background-color: #99b4df;
+    justify-content: center;
 }
+
+.navbar_element {
+    position: relative;
+
+    color: #4468a1;
+    text-decoration: none;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    padding: 10px 4px;
+
+    transition: color 0.2s ease;
+}
+
+/* Underline animation */
+.navbar_element::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    bottom: 3px;
+
+    width: 0;
+    height: 3px;
+
+    background-color: #4468a1;
+    border-radius: 5px;
+
+    transition: width 0.25s ease;
+}
+
+.navbar_element:hover {
+    color: #294d82;
+}
+
+.navbar_element:hover::after {
+    width: 100%;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.main {
+    min-height: calc(100vh - 165px);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 70px 20px;
+
+    background-color: rgba(68, 104, 161, 0.75);
+}
+
+
+/* Page title */
+
+.pageTitle {
+    color: white;
+    font-weight: 700;
+    font-size: 42px;
+
+    margin: 0 0 15px 0;
+
+    letter-spacing: 2px;
+
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Small paragraph */
 
 .small-paragraph {
+    color: white;
+
     font-size: 18px;
-    display: flex;
-    justify-content: center;
+    text-align: center;
+
+    margin: 0 0 30px 0;
 }
+
+
+/* =========================================================
+   HOME MENU
+   ========================================================= */
+
+.main ul {
+    width: min(500px, 90%);
+
+    list-style: none;
+
+    margin: 0;
+    padding: 10px;
+
+    background-color: rgba(255, 255, 255, 0.95);
+
+    border-radius: 15px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+.main li {
+    padding: 0;
+    margin: 8px 0;
+}
+
+
+/* Home page buttons */
+
+.MLAppHomeMenu {
+    display: block;
+
+    padding: 15px 20px;
+
+    border-radius: 10px;
+
+    color: #4468a1;
+
+    font-size: 19px;
+    font-weight: 700;
+
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.MLAppHomeMenu:hover {
+    background-color: #4468a1;
+    color: white;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 12px rgba(68, 104, 161, 0.3);
+}
+
+
+/* =========================================================
+   LINKS
+   ========================================================= */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
 
 input {
-    padding: 10px;
+    padding: 12px 15px;
+
     width: 50%;
+    max-width: 500px;
+
     margin-bottom: 10px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 16px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
-button{
-    background-color: #fdfdfd;
-    padding: 20px;
-    margin: 20px;
-    width: 50%;
+input:focus {
+    border-color: #4468a1;
+
+    box-shadow: 0 0 0 3px rgba(68, 104, 161, 0.2);
 }
 
-a{
-    text-decoration: none;
-    color: black;
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+button {
+    background-color: #4468a1;
+    color: white;
+
+    padding: 13px 25px;
+
+    margin: 15px;
+
+    width: auto;
+    min-width: 180px;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
-ul{
-    list-style: none;
+button:hover {
+    background-color: #294d82;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+
+form {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 600px;
+
+    align-items: center;
+}
+
+label {
+    text-align: center;
+
+    font-weight: 700;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+select {
+    padding: 12px 30px;
+
+    margin-top: 10px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 16px;
+
     background-color: white;
-    text-align: center;
-    padding: 3px 0;
-    justify-content: center;
-    margin: 0;
 }
 
-li{
-    text-align: center;
-    padding: 5px;
-}
-section{
+
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+
+section {
     width: 100%;
 }
 
 .long-paragraph {
     margin-top: 30px;
+
     font-size: 18px;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
-.MLAppHomeMenu{
-    list-style: none;
-    color: #4468a1;
-    font-size: 20px;
 
-}
+/* =========================================================
+   RESULT PAGE
+   ========================================================= */
 
-.pageTitle{
-    color: white;
-    font-weight: 700;
-    font-size: 30px;
-}
+#separator {
+    border: none;
 
-/* Footer */
-.footer {
-    background-color: #fdfdfd;
-    padding: 15px;
-    text-align: center;
-}
+    border-top: 2px solid #4468a1;
 
-/*Result Page*/
-#separator{
-    border: solid;
-    color:black;
     width: 100%;
-    height: 2px;
+    height: 0;
+
+    margin: 25px 0;
 }
 
-.github_link{
+.github_link {
     text-decoration: underline;
-    color: #fdfdfd;
+    color: white;
 }
 
 
-
-form{
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    align-items: center;
-}
-
-select{
-    padding: 10px 30px;
-    margin-top: 10px;
-}
-
-label{
-    text-align: center;
-}
+/* =========================================================
+   TABLES
+   ========================================================= */
 
 table {
-    border-collapse: collapse;
-    margin: 20px auto;
+    width: 90%;
+    max-width: 900px;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    margin: 25px auto;
+
+    background-color: white;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
 }
 
-th, td {
-    border: 1px solid black;
-    padding: 8px 12px;
+th,
+td {
+    border: none;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    padding: 12px 16px;
+
     text-align: center;
 }
 
-
 th {
-    font-weight: bold;
+    background-color: #4468a1;
+    color: white;
+
+    font-weight: 700;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background-color: #f1f5f9;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer {
+    background-color: rgba(253, 253, 253, 0.95);
+
+    padding: 15px;
+
+    text-align: center;
+
+    box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.footer p {
+    margin: 0;
+
+    color: #4468a1;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .header {
+        padding: 10px 15px;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .logo {
+        width: 60px;
+        height: 60px;
+    }
+
+    .navbar {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .navbar_element {
+        font-size: 14px;
+    }
+
+    .pageTitle {
+        font-size: 34px;
+    }
+
+    .small-paragraph {
+        font-size: 16px;
+    }
+
+    input {
+        width: 85%;
+    }
+
+    .main {
+        padding: 50px 15px;
+    }
 }
