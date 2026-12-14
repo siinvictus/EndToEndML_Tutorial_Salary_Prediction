@@ -156,3 +156,7 @@ You can also request a **SHAP explanation** through `POST /predictions/{predicti
 ## Community
 
 This training was organised under **PyLadies Prishtina** — a community dedicated to supporting [not-only] women and other under-represented groups in Python and data science.
+
+## License
+
+This work is licensed under a [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/).
