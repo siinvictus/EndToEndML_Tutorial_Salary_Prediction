@@ -130,13 +130,26 @@ Save the model to a custom path:
 ```bash
 uv run python main.py --data "data/salary_data.xlsx" --model-output models/my_model.pkl
 ```
-#### Part III. 
 
-**The full-stack application** connects the webpage, FastAPI, the database, and the trained salary model. FastAPI serves the prediction page from `backend/app/templates`. When you submit an exam score and years of experience, the page sends those values as JSON to `POST /predictions`.
+#### Part III. Full-stack web application and data export
+
+**The full-stack application** connects the webpage, FastAPI, the database, and the trained salary model. FastAPI serves the prediction page from `backend/app/templates`; the app separates routers, templates and static files, schemas, services, repositories, and database code. When you submit an exam score and years of experience, the page sends those values as JSON to `POST /predictions`.
 
 **Inference** is using an already trained model to make a prediction from new inputs. The API hands your submitted values to `salary_prediction.py`, which uses `src/inference.py` to load the saved model and prepare the inputs in the same feature order and scale used during training. The service then calls `Predictor` to estimate the salary. The API stores the inputs and prediction in the database and returns the result for the webpage to display.
 
 You can also request a **SHAP explanation** through `POST /predictions/{prediction_id}/explain` to see how each input contributed to the saved prediction.
+
+Records submitted through the Records page are saved in `employee_records` as observed data; the separate `predictions` table stores model estimates.
+
+##### Exporting records to CSV or Excel
+
+From `backend/`, run the exporter after the database contains records:
+
+```bash
+uv run --project .. python -m scripts.export_training_data
+```
+
+It exports `exam_score`, `years_exp`, and `salary` from `employee_records` to `backend/exports/training_data.csv`, without employee IDs or personal details. To create an Excel file, use `--output exports/training_data.xlsx`. For demo records, `backend/scripts/dummy_data.py` loads fictional data from `data/salary_data.xlsx`. Generated exports are ignored by Git; never commit exports containing real HR data.
 
 ---
 

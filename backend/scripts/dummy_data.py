@@ -19,8 +19,21 @@ df = pd.read_excel(file_path)
 # CLEAN DATA - do not clean it manually here vec vendose the actual dataset edhe me null values
 # ----------------------------
 
-df.columns = ["index", "exam_score", "years_exp", "salary"]
-df = df.drop(columns=["index"])
+df = df.rename(
+    columns={
+        "Exam Score (0–100)": "exam_score",
+        "Exam Score (0-100)": "exam_score",
+        "Years of Experience": "years_exp",
+        "Salary (€)": "salary",
+    }
+)
+required_columns = ["exam_score", "years_exp", "salary"]
+missing_columns = set(required_columns) - set(df.columns)
+if missing_columns:
+    raise ValueError(
+        "Salary dataset is missing columns: " + ", ".join(sorted(missing_columns))
+    )
+df = df[required_columns]
 
 # handle missing values
 df["years_exp"] = df["years_exp"].fillna(df["years_exp"].mean())
