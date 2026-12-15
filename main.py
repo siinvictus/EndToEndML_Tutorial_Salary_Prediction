@@ -193,6 +193,7 @@ def main() -> None:
                 scaler=preprocessor.scaler,
                 feature_columns=preprocessor.feature_columns,
                 target_column=preprocessor.target_column,
+                background_features=X_train,
             )
 
         print_model_report(

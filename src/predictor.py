@@ -131,7 +131,7 @@ class Predictor:
                 "shap_value": selected_values,
                 "absolute_shap_value": np.abs(selected_values),
             }
-        ).sort_values("absolute_shap_value", ascending=False, ignore_index=True)
+        ).sort_values("absolute_shap_value", ascending=False, ignore_index=True, kind="stable")
 
         if plot is not None:
             self._plot_shap_explanation(shap_values, plot=plot, sample_index=sample_index)

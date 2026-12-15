@@ -1,4 +1,5 @@
 import joblib
+import pandas as pd
 import pytest
 from sklearn.linear_model import Lasso, LinearRegression
 
@@ -41,6 +42,7 @@ def test_save_artifact_persists_model_contract(tmp_path, salary_dataframe) -> No
         scaler=None,
         feature_columns=["exam_score", "years_exp"],
         target_column="salary",
+        background_features=features,
     )
 
     assert saved_path == output_path
@@ -51,6 +53,7 @@ def test_save_artifact_persists_model_contract(tmp_path, salary_dataframe) -> No
     assert artifact["feature_columns"] == ["exam_score", "years_exp"]
     assert artifact["target_column"] == "salary"
     assert artifact["model_name"] == "linear"
+    pd.testing.assert_frame_equal(artifact["background_features"], features)
 
 
 def test_save_artifact_rejects_untrained_model(tmp_path) -> None:
@@ -62,6 +65,7 @@ def test_save_artifact_rejects_untrained_model(tmp_path) -> None:
             scaler=None,
             feature_columns=["exam_score"],
             target_column="salary",
+            background_features=pd.DataFrame({"exam_score": [80]}),
         )
 
 

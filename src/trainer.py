@@ -41,8 +41,9 @@ class Trainer:
         scaler: StandardScaler | MinMaxScaler | None,
         feature_columns: list[str],
         target_column: str,
+        background_features: pd.DataFrame,
     ) -> Path:
-        """Save the model and its prediction-time preprocessing contract."""
+        """Save the model, fitted preprocessing, and model-ready SHAP background."""
         if self.model is None:
             raise RuntimeError("Train a model before saving an artifact.")
 
@@ -52,6 +53,7 @@ class Trainer:
             "model": self.model,
             "scaler": scaler,
             "feature_columns": feature_columns,
+            "background_features": background_features,
             "target_column": target_column,
             "model_name": self.model_name,
         }
