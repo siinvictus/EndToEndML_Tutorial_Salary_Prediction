@@ -9,11 +9,14 @@ class Preprocessor:
 
     COLUMN_RENAMES = {
         "#": "index",
+        "Exam Score (0-100)": "exam_score",
         "Exam Score (0–100)": "exam_score",
         "Exam Score (0â€“100)": "exam_score",
+        "Exam Score (0Ã¢â‚¬â€œ100)": "exam_score",
         "Years of Experience": "years_exp",
         "Salary (€)": "salary",
         "Salary (â‚¬)": "salary",
+        "Salary (Ã¢â€šÂ¬)": "salary",
     }
     SCALING_OPTIONS = {"standard", "minmax", "none"}
 
